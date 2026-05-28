@@ -1,0 +1,453 @@
+```html
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahih Ahaadeeth Ki Roshni Mein Namaz Ka Tareeqa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        gold: {
+                            100: '#fef9c3',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #052e16;
+            background-image: radial-gradient(circle at top right, #14532d 0%, #052e16 100%);
+        }
+        .step-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-100 min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="relative overflow-hidden py-8 px-4 border-b border-emerald-800/50 bg-emerald-950/80 backdrop-blur-md">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <!-- Decorative Islamic Geometric Pattern Placeholder (SVG) -->
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#facc15" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-gold-500/10 text-gold-400 border border-gold-500/30 text-xs px-3 py-1 rounded-full uppercase tracking-wider font-semibold mb-3">
+                📖 Sahih Ahaadeeth Ki Roshni Mein
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-2">
+                Namaz Ka Mukammal Tareeqa
+            </h1>
+            <p class="text-emerald-200/80 text-sm md:text-base max-w-2xl mx-auto">
+                Rasoolullah ﷺ ki sunnat ke mutabiq namaz seekhne aur har step ke check-points par nazaar rakhne ki ek interactive digital guide.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8" id="app">
+        
+        <!-- Left Column: Navigation Steps -->
+        <div class="lg:col-span-4 space-y-3">
+            <div class="bg-emerald-950/40 border border-emerald-800/30 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-lg text-emerald-100 flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-gold-500"></i> Namaz Ke 7 Steps
+                    </h2>
+                    <span class="text-xs text-emerald-400 font-medium" id="progress-text">0% Complete</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full bg-emerald-950/80 h-2 rounded-full overflow-hidden mb-6 border border-emerald-800/40">
+                    <div id="progress-bar" class="bg-gradient-to-r from-gold-500 to-emerald-500 h-full w-0 transition-all duration-500"></div>
+                </div>
+
+                <!-- Navigation List -->
+                <nav class="space-y-2" id="step-nav">
+                    <!-- Loaded dynamically via JavaScript -->
+                </nav>
+            </div>
+
+            <!-- Tip Card -->
+            <div class="bg-emerald-950/30 border border-emerald-800/20 rounded-2xl p-4 text-xs text-emerald-200/70 space-y-2">
+                <p class="font-semibold text-gold-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb"></i> Note / Tasbeeh:
+                </p>
+                <p>Namaz ke har rukan ko poore sukoon aur etminan se ada karna farz hai. Jaldi-jaldi namaz parhne se parhez karein.</p>
+            </div>
+        </div>
+
+        <!-- Right Column: Active Step Details -->
+        <div class="lg:col-span-8">
+            <div class="bg-emerald-950/60 border border-emerald-800/40 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-3xl"></div>
+                
+                <!-- Active Step Content Area -->
+                <div id="step-content" class="step-transition">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- Step Footer Buttons -->
+                <div class="flex items-center justify-between mt-8 pt-6 border-t border-emerald-800/40">
+                    <button id="prev-btn" onclick="prevStep()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-900/30 hover:bg-emerald-900/60 text-emerald-200 text-sm font-medium border border-emerald-800/50 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-arrow-left"></i> Peeche
+                    </button>
+                    <button id="next-btn" onclick="nextStep()" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-emerald-950 text-sm font-bold shadow-lg shadow-gold-500/10 transition-all">
+                        Aage <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Modal/Notification for completion -->
+    <div id="completion-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-emerald-950 border border-gold-500/40 p-8 rounded-3xl max-w-md w-full text-center shadow-2xl relative">
+            <div class="w-16 h-16 bg-gold-500/10 border-2 border-gold-500 text-gold-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Masha'Allah!</h3>
+            <p class="text-emerald-200/80 text-sm mb-6">
+                Aap ne namaz ke tamam zaroori steps aur un ke sahih check-points parh liye hain. Allah hum sab ki namazon ko qubool farmaye. Ameen!
+            </p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-emerald-950 font-bold transition-all">
+                Duaon Mein Yaad Rakhein!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Steps Data based on Sahih Bukhari and Muslim references provided by user
+        const namazSteps = [
+            {
+                id: 1,
+                title: "Takbeer-e-Tehreenah",
+                subtitle: "Haath Uthana aur Shuruat",
+                icon: "fa-hands",
+                amall: "Apne dono haath kaandho (shoulders) ya kaano ki lau tak uthayein aur \"Allahu Akbar\" keh kar namaz shuru karein.",
+                hadith: "Sahih al-Bukhari, Hadeeth 735. Is step ko Rafu al-Yadain kehte hain, jo Rasoolullah ﷺ se namaz ke shuru mein sabit hai.",
+                checkpoints: [
+                    "Kya aap ke haath kaandho ya kaano ki lau tak uth rahe hain?",
+                    "Kya aap ne dil mein niyyat kar li hai?",
+                    "Kya aap ka rukh Qibla ki taraf hai?"
+                ],
+                dua: "Sana: \"Subhanaka Allahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghayruk.\""
+            },
+            {
+                id: 2,
+                title: "Qiyaam",
+                subtitle: "Haath Baandhna aur Qiraat",
+                icon: "fa-person-praying",
+                amall: "Apna daayan (right) haath, baayein (left) haath ki kalai aur pachtli ke upar rakhein. Nazar sajde ki jagah par honi chahiye. Sana ke baad Surah Al-Fatiha parhna farz hai, is ke bageer namaz nahi hoti. Is ke baad koi doosri Surah milayein.",
+                hadith: "Haath baandhne ke liye Sahih al-Bukhari, Hadeeth 740 aur Surah Fatiha ke liye Sahih al-Bukhari, Hadeeth 756.",
+                checkpoints: [
+                    "Kya aap ki nazar bilkul sajde ki jagah par hai?",
+                    "Kya daayan (right) haath baayein ke upar wrist (kalai) ke paas bandha hai?",
+                    "Kya Surah Al-Fatiha ki qiraat sahi makhraj ke sath ki?"
+                ],
+                dua: "Surah Al-Fatiha parhna har rakat mein farz hai."
+            },
+            {
+                id: 3,
+                title: "Ruku",
+                subtitle: "Aaramsay Jhukna",
+                icon: "fa-person-bending",
+                amall: "\"Allahu Akbar\" kehte hue aur dobara haath uthate hue (Rafu al-Yadain) ruku mein jayein. Apni peeth (back) ko bilkul seedha aur zameen ke parallel rakhna hai—sar na peeth se upar ho na neeche. Haathon se ghutno ko majbooti se pakadna hai.",
+                hadith: "Sahih al-Bukhari, Hadeeth 828. Aap ﷺ ki peeth ruku mein itni seedhi hoti thi ke agar pani rakha jaye to thahar jaye.",
+                checkpoints: [
+                    "Kya aap ki peeth bilkul seedhi aur parallel hai?",
+                    "Kya haathon se ghutno ko majbooti se pakda hua hai?",
+                    "Kya sar na zyada jhuka hai aur na hi utha hai?"
+                ],
+                dua: "Tasbeeh-e-Ruku: \"Subhana Rabbiyal Azeem\" (Kam az kam 3 martaba)."
+            },
+            {
+                id: 4,
+                title: "Qawmah",
+                subtitle: "Ruku se Seedha Khare Hona",
+                icon: "fa-arrows-up-to-line",
+                amall: "Ruku se sar uthate hue \"Sami'Allahu liman hamidah\" kahein aur sath hi haath uthayein. Jab bilkul seedha kharay ho jayein to kahein: \"Rabbana wa lakal hamd\".",
+                hadith: "Sahih al-Bukhari, Hadeeth 735 aur 789. Ruku se uthte waqt ka Rafu al-Yadain bhi isi me shamil hai.",
+                checkpoints: [
+                    "Kya ruku se uthne ke baad aap bilkul seedhay khare hue?",
+                    "Kya uthte waqt dobara Rafu al-Yadain (haath uthana) kiya?",
+                    "Kya tasbeeh ko tasalli aur sukoon se ada kiya?"
+                ],
+                dua: "\"Sami'Allahu liman hamidah\" aur phir \"Rabbana wa lakal hamd\" (ho sake to \"Hamdan kaseeran tayyiban mubarakan feeh\" bhi parhein)."
+            },
+            {
+                id: 5,
+                title: "Sajdah",
+                subtitle: "Zameen Par Prostration",
+                icon: "fa-face-smile", // represents touch points or humble surrender
+                amall: "\"Allahu Akbar\" kehte hue sajde mein jayein. Sajde mein jism ke 7 hissay zameen par lagna lazmi hain: peshani samet naak, dono hatheliyan, dono ghutne, aur dono paon ki ungliyan (jo andar ki taraf muri hon). Apne bazuon ko zameen par kutte ki tarah mat bichhayein, unhein utha kar rakhein.",
+                hadith: "7 azza ke liye Sahih al-Bukhari, Hadeeth 812 aur bazu uthane ke liye Sahih al-Bukhari, Hadeeth 822.",
+                checkpoints: [
+                    "Kya peshani aur naak dono zameen par mazbooti se lag rahi hain?",
+                    "Kya dono hatheliyan zameen par hain, naak aur kaan ke barabar?",
+                    "Kya bazu zameen se uthe hue hain (bichhaye hue nahi)?",
+                    "Kya paon ki ungliyan Qibla rukh muri hui hain?"
+                ],
+                dua: "Tasbeeh-e-Sajdah: \"Subhana Rabbiyal A'la\" (Kam az kam 3 martaba)."
+            },
+            {
+                id: 6,
+                title: "Jalsah aur Tashahhud",
+                subtitle: "Qa'dah Mein Baithna",
+                icon: "fa-chair",
+                amall: "Do sajdon ke darmiyan aur doosri/aakhiri rakat ke baad baithte waqt apna baayan (left) paon neeche bicha dein aur us par baithein, jabke daayan (right) paon khara rakhein. Shahadat ki ungli se Attahiyyaat ke waqt ishara karein. Aakhiri rakat mein Durood-e-Ibrahimi aur dua parhein.",
+                hadith: "Baithne ke tarike ke liye Sahih al-Bukhari, Hadeeth 828 aur dua ke liye Sahih al-Bukhari, Hadeeth 834.",
+                checkpoints: [
+                    "Kya baayan paon bicha kar us par baithe hain aur daayan khara rakha hai?",
+                    "Kya tashahhud ke waqt ungli utha kar tauheed par ishara kiya?",
+                    "Kya aakhiri rakat mein Durood-e-Ibrahimi parha?"
+                ],
+                dua: "Attahiyyaat, Durood-e-Ibrahimi aur Quran/Hadeeth se sabit koi masnoon dua (jaise: \"Rabbij'alni muqeemas salati...\")."
+            },
+            {
+                id: 7,
+                title: "Salaam",
+                subtitle: "Namaz Ka Ikhtitaam",
+                icon: "fa-face-smile-wink",
+                amall: "Pehle daayein (right) taraf chehra pher kar \"As-salamu 'alaykum wa rahmatullah\" kahein, phir baayein (left) taraf chehra pher kar yahi alfaaz kahein.",
+                hadith: "Sahih Muslim, Hadeeth 582. Aap ﷺ itna chehra pherte the ke peeche baithe shaks ko aap ke gaal ki safedi nazar aati thi.",
+                checkpoints: [
+                    "Kya daayein taraf chehra pherte waqt gaal peeche wale ko dikh sake?",
+                    "Kya baayein taraf poora chehra phera?",
+                    "Kya salaam ke alfaaz sahih tareeqay se ada kiye?"
+                ],
+                dua: "Salaam ke baad: \"Allahu Akbar\" (ek baar) aur \"Astaghfirullah\" (3 baar) kehna masnoon hai."
+            }
+        ];
+
+        let currentStepIndex = 0;
+        // Keep track of ticked checkpoints across steps
+        const userProgress = {};
+
+        function initApp() {
+            // Initialize progress tracker
+            namazSteps.forEach(step => {
+                userProgress[step.id] = new Array(step.checkpoints.length).fill(false);
+            });
+
+            renderSidebar();
+            renderStep(currentStepIndex);
+            updateProgressBar();
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('step-nav');
+            nav.innerHTML = '';
+
+            namazSteps.forEach((step, index) => {
+                const isSelected = index === currentStepIndex;
+                const completedCount = userProgress[step.id].filter(Boolean).length;
+                const totalCount = step.checkpoints.length;
+                const isStepFinished = completedCount === totalCount;
+
+                const stepBtn = document.createElement('button');
+                stepBtn.className = `w-full flex items-center gap-3 p-3.5 rounded-xl text-left border transition-all ${
+                    isSelected 
+                    ? 'bg-gold-500 text-emerald-950 border-gold-400 font-semibold shadow-lg shadow-gold-500/10' 
+                    : 'bg-emerald-950/60 hover:bg-emerald-900/40 text-emerald-100 border-emerald-800/40'
+                }`;
+                stepBtn.onclick = () => selectStep(index);
+
+                stepBtn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs ${
+                        isSelected 
+                        ? 'bg-emerald-950 text-gold-400' 
+                        : isStepFinished 
+                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
+                            : 'bg-emerald-900/50 text-emerald-300'
+                    }">
+                        ${isStepFinished ? '<i class="fa-solid fa-check"></i>' : step.id}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-bold truncate">${step.title}</div>
+                        <div class="text-[11px] opacity-80 truncate ${isSelected ? 'text-emerald-900' : 'text-emerald-400'}">${step.subtitle}</div>
+                    </div>
+                `;
+                nav.appendChild(stepBtn);
+            });
+        }
+
+        function renderStep(index) {
+            const step = namazSteps[index];
+            const contentDiv = document.getElementById('step-content');
+            
+            // Generate Checkpoints HTML
+            let checkpointsHTML = '';
+            step.checkpoints.forEach((cp, cpIndex) => {
+                const isChecked = userProgress[step.id][cpIndex];
+                checkpointsHTML += `
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/20 border border-emerald-800/30 cursor-pointer transition-all">
+                        <input type="checkbox" 
+                               onchange="toggleCheckpoint(${step.id}, ${cpIndex})" 
+                               ${isChecked ? 'checked' : ''} 
+                               class="mt-1 w-4 h-4 rounded text-emerald-600 bg-emerald-900 border-emerald-700 focus:ring-emerald-500 focus:ring-offset-emerald-950">
+                        <span class="text-sm text-emerald-100/90 leading-relaxed select-none ${isChecked ? 'line-through opacity-60' : ''}">
+                            ${cp}
+                        </span>
+                    </label>
+                `;
+            });
+
+            contentDiv.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-gold-400 uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">
+                            Rukan #${step.id} of 7
+                        </span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-2">${step.title}</h2>
+                        <p class="text-emerald-300 text-sm mt-0.5">${step.subtitle}</p>
+                    </div>
+                    <div class="self-start md:self-center w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-500 to-amber-500 text-emerald-950 flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid ${step.icon}"></i>
+                    </div>
+                </div>
+
+                <!-- Amall / Action Block -->
+                <div class="space-y-4 mb-6">
+                    <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Kaise Ada Karein (Amall):</h3>
+                    <div class="p-5 rounded-2xl bg-emerald-900/20 border border-emerald-800/50 text-slate-100 text-base leading-relaxed">
+                        ${step.amall}
+                    </div>
+                </div>
+
+                <!-- Dua Box -->
+                ${step.dua ? `
+                <div class="mb-6 p-4 rounded-xl bg-amber-500/5 border border-amber-500/20">
+                    <p class="text-[11px] font-bold text-amber-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-microphone"></i> Parhne Ki Tasbeeh/Dua:
+                    </p>
+                    <p class="text-sm italic text-emerald-100/90">${step.dua}</p>
+                </div>
+                ` : ''}
+
+                <!-- Hadeeth Verification Block -->
+                <div class="mb-6 bg-amber-500/10 border-l-4 border-gold-500 p-4 rounded-r-xl">
+                    <h4 class="text-xs font-bold text-gold-400 uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-scroll"></i> Sahih Hadeeth Reference:
+                    </h4>
+                    <p class="text-xs text-emerald-100/90 leading-relaxed italic">
+                        "${step.hadith}"
+                    </p>
+                </div>
+
+                <!-- Checkpoints list -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-gold-500"></i> Is Step Ke Check-points (Tick Karein):
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${checkpointsHTML}
+                    </div>
+                </div>
+            `;
+
+            // Setup buttons
+            document.getElementById('prev-btn').disabled = index === 0;
+            const nextBtn = document.getElementById('next-btn');
+            if (index === namazSteps.length - 1) {
+                nextBtn.innerHTML = 'Mukammal Karein <i class="fa-solid fa-square-check"></i>';
+            } else {
+                nextBtn.innerHTML = 'Aage <i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        function selectStep(index) {
+            currentStepIndex = index;
+            renderSidebar();
+            renderStep(currentStepIndex);
+        }
+
+        function prevStep() {
+            if (currentStepIndex > 0) {
+                selectStep(currentStepIndex - 1);
+            }
+        }
+
+        function nextStep() {
+            if (currentStepIndex < namazSteps.length - 1) {
+                selectStep(currentStepIndex + 1);
+            } else {
+                // If it's the last step
+                showCompletionModal();
+            }
+        }
+
+        function toggleCheckpoint(stepId, cpIndex) {
+            userProgress[stepId][cpIndex] = !userProgress[stepId][cpIndex];
+            renderSidebar();
+            updateProgressBar();
+            
+            // Re-render only checked styling for current step if needed, or re-render step
+            renderStep(currentStepIndex);
+        }
+
+        function updateProgressBar() {
+            let totalCheckpoints = 0;
+            let checkedCheckpoints = 0;
+
+            namazSteps.forEach(step => {
+                totalCheckpoints += step.checkpoints.length;
+                checkedCheckpoints += userProgress[step.id].filter(Boolean).length;
+            });
+
+            const percentage = Math.round((checkedCheckpoints / totalCheckpoints) * 100);
+            
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `${percentage}% Complete`;
+        }
+
+        function showCompletionModal() {
+            document.getElementById('completion-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('completion-modal').classList.add('hidden');
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
+
+```
